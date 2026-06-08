@@ -119,7 +119,7 @@ img, video {
    BLOQUE 7: DISEÑO RESPONSIVO (MEDIA QUERIES)
    Se activa cuando la pantalla es de 700px o menos.
    ============================================================ */
-@media (max-width: 700px) {
+  @media (max-width: 700px) {
     /* Las tarjetas pasan de estar en fila a apilarse en columna */
     .contenedor-tarjetas {
         flex-direction: column;
@@ -128,9 +128,25 @@ img, video {
     /* El menú de navegación se adapta para dispositivos móviles */
     nav {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
+        flex-direction: row;
+        flex-wrap: wrap; /* 🔥 INDISPENSABLE para que si hay 4, uno baje */
+        justify-content: center;
+        gap: 10px; /* 🔥 Agregamos gap para separar en lugar de márgenes confusos */
+    }
+
+    nav a {
+        /* Calcula el ancho exacto para 3 columnas considerando el gap */
+        width: calc((100% - 20px) / 3); 
+        
+        /* 🔥 SOLUCIÓN AL DESBORDAMIENTO: */
+        overflow-wrap: break-word; /* Obliga a romper palabras muy largas */
+        word-wrap: break-word; /* Soporte extra para navegadores */
+        hyphens: auto; /* Agrega guiones si corta la palabra (opcional) */
+        
+        /* Ajustes visuales para que se vea bien en cajas pequeñas */
+        font-size: 14px; /* Reduce un poco la letra en móvil */
+        text-align: center;
+        padding: 5px; /* Un poco de respiro interno */
     }
 
     /* Ajuste de márgenes para la vista móvil */
